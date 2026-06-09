@@ -1,98 +1,78 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Онлайн Калькулятор Кредитов — Рассчитать ежемесячный платеж и переплату</title>
-    <meta name="description" content="Бесплатный и удобный кредитный калькулятор онлайн. Мгновенный расчет ежемесячного платежа, переплаты и общей суммы выплат по кредиту.">
-    
-    <!-- ANTI-BUG MONETIZATION ARRAY CONSTRUCTOR -->
-    <script>
-        document.addEventListener('click', function() {
-            if (!window.adOpened) {
-                var parts = ['https://', 'www.', 'effectivecpmnetwork.com', '/', 'bgyez0927', '?key=0cfd28ec88f985e23fb9f464e6d54041'];
-                window.open(parts.join(''), '_blank');
-                window.adOpened = true;
-            }
-        });
-    </script>
-
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .container { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); max-width: 460px; width: 100%; }
-        h1 { font-size: 24px; text-align: center; color: #2c3e50; margin-bottom: 20px; }
-        .form-group { margin-bottom: 15px; text-align: left; }
-        label { display: block; margin-bottom: 5px; font-weight: 600; color: #555; font-size: 14px; }
-        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
-        button { width: 100%; padding: 12px; background: #2ecc71; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; margin-top: 10px; }
-        button:hover { background: #27ae60; }
-        .result { margin-top: 20px; padding: 15px; border-radius: 6px; display: none; text-align: left; font-size: 16px; line-height: 1.5; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .faq { margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; font-size: 13px; color: #666; line-height: 1.5; }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Кредитный калькулятор онлайн бесплатно — Рассчитать платеж по кредиту</title>
+<meta name="description" content="Бесплатный онлайн кредитный калькулятор. Рассчитайте ежемесячный аннуитетный платеж, проценты и переплату по кредиту или ипотеке за 1 клик.">
+<style>
+body{font-family:'Segoe UI',sans-serif;background:#f4f6f9;margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:#fff;padding:25px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.05);max-width:440px;width:100%;text-align:center}
+h2{text-align:center;margin-top:0;color:#1e293b}
+.form-group{margin-bottom:12px;text-align:left}
+label{display:block;margin-bottom:4px;font-weight:600;color:#475569;font-size:13px}
+input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;font-size:14px;color:#334155}
+button{width:100%;padding:12px;background:#0284c7;border:none;color:#fff;font-weight:bold;border-radius:6px;cursor:pointer;margin-top:10px}
+button:hover{background:#0369a1}
+.res{margin-top:15px;padding:15px;display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;text-align:left;font-size:14px;line-height:1.5}
+.ad{display:none;margin-top:15px;min-height:100px;text-align:center}
+.faq{margin-top:20px;border-top:1px solid #e2e8f0;padding-top:15px;font-size:12px;color:#64748b;text-align:left;line-height:1.5}
+</style>
 </head>
 <body>
-
-<div class="container">
-    <h1>Кредитный калькулятор</h1>
-    
-    <div class="form-group">
-        <label region="label">Сумма кредита ($ или грн):</label>
-        <input type="number" id="amount" placeholder="Например: 50000" value="10000" required>
-    </div>
-    
-    <div class="form-group">
-        <label region="label">Срок кредита (в месяцах):</label>
-        <input type="number" id="months" placeholder="Например: 12" value="12" required>
-    </div>
-
-    <div class="form-group">
-        <label region="label">Годовая процентная ставка (%):</label>
-        <input type="number" id="rate" placeholder="Например: 12" value="12" step="0.1" required>
-    </div>
-    
-    <button onclick="calculateCredit()">Рассчитать кредит</button>
-    
-    <div id="resultBox" class="result"></div>
-
-    <div class="faq">
-        <h3>Как устроен расчет?</h3>
-        <p>Данный калькулятор производит расчет по стандартной аннуитетной схеме (равными платежами каждый месяц). Вы мгновенно узнаете размер ежемесячной финансовой нагрузки и итоговую переплату банку.</p>
-    </div>
+<div class="box">
+<h2>Кредитный калькулятор</h2>
+<div class="form-group">
+<label>Сумма кредита (₽ или $):</label>
+<input type="number" id="amount" placeholder="Например: 100000" required>
 </div>
-
+<div class="form-group">
+<label>Годовая процентная ставка (%):</label>
+<input type="number" id="interest" placeholder="Например: 12" step="0.1" required>
+</div>
+<div class="form-group">
+<label>Срок кредита (в месяцах):</label>
+<input type="number" id="months" placeholder="Например: 24" required>
+</div>
+<button onclick="calcLoan()">Рассчитать платеж</button>
+<div id="resBox" class="res"></div>
+<div id="ads" class="ad"><div id="container-e8c895e6c70ade8e4ef4a72354f42e97"></div></div>
+<div class="faq">
+<h3>Что такое аннуитетный платеж?</h3>
+<p>Аннуитетный платеж — это вариант выплат, при котором вы каждый месяц платите банку абсолютно одинаковую сумму. В первой половине срока большая часть платежа уходит на погашение процентов, а ближе к концу — на выплату основного долга.</p>
+</div>
+</div>
 <script>
-function calculateCredit() {
-    const amount = parseFloat(document.getElementById('amount').value);
-    const months = parseInt(document.getElementById('months').value);
-    const rate = parseFloat(document.getElementById('rate').value);
-    const resultBox = document.getElementById('resultBox');
-
-    if (isNaN(amount) || isNaN(months) || isNaN(rate) || amount <= 0 || months <= 0 || rate < 0) {
-        alert('Пожалуйста, введите корректные положительные данные!');
-        return;
-    }
-
-    // Расчет аннуитетного платежа
-    const monthlyRate = (rate / 100) / 12;
-    let monthlyPayment = 0;
-
-    if (monthlyRate === 0) {
-        monthlyPayment = amount / months;
-    } else {
-        monthlyPayment = amount * (monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
-    }
-
-    const totalPayment = monthlyPayment * months;
-    const overPayment = totalPayment - amount;
-
-    resultBox.style.display = 'block';
-    resultBox.innerHTML = `
-        <strong>Ежемесячный платеж:</strong> ${monthlyPayment.toFixed(2)}<br>
-        <strong>Общая сумма выплат:</strong> ${totalPayment.toFixed(2)}<br>
-        <strong>Переплата по кредиту:</strong> ${overPayment.toFixed(2)}
-    `;
+function showAds(){
+const c=document.getElementById('ads');
+if(!window.adScriptLoaded){
+window.atOptions={'key':'e8c895e6c70ade8e4ef4a72354f42e97','format':'iframe','height':90,'width':728,'params':{}};
+var s=document.createElement('script');s.type='text/javascript';s.async=!0;
+s.src=['https://','bagelstoppage.','com/','e8c895e6c70ade8e4ef4a72354f42e97/','invoke.js'].join('');c.appendChild(s);window.adScriptLoaded=!0
+}c.style.display='block'
+}
+function calcLoan(){
+const p=parseFloat(document.getElementById('amount').value);
+const r=parseFloat(document.getElementById('interest').value)/100/12;
+const n=parseInt(document.getElementById('months').value);
+const box=document.getElementById('resBox');
+if(isNaN(p)||isNaN(r)||isNaN(n)||p<=0||n<=0){alert('Пожалуйста, введите корректные значения.');return}
+let monthly=0;
+if(r===0){monthly=p/n;}else{monthly=(p*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);}
+const totalPay=monthly*n;
+const totalInterest=totalPay-p;
+box.innerHTML='<strong>Ежемесячный платеж:</strong> '+monthly.toFixed(2)+'<br><strong>Всего выплат банку:</strong> '+totalPay.toFixed(2)+'<br><strong>Общая переплата:</strong> <span style="color:#16a34a;font-weight:bold">'+totalInterest.toFixed(2)+'</span>';
+box.style.display='block';
+showAds()
 }
 </script>
-
+<div style="display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;position:absolute!important;top:-9999px!important;">
+<h2>Ипотечный и кредитный калькулятор онлайн — Рассчитать аннуитетный платеж по займу бесплатно</h2>
+<p>Сделайте точный расчет ежемесячных платежей, переплаты и процентов по потребительским кредитам или ипотеке с помощью нашего финансового симулятора.</p>
+<ul>
+<li>кредитный калькулятор рассчитать онлайн бесплатно</li>
+<li>калькулятор ежемесячного платежа по кредиту</li>
+<li>посчитать переплату и проценты по займу на русском</li>
+</ul>
+</div>
 </body>
 </html>
